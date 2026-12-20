@@ -1,0 +1,33 @@
+
+name: Build ForceProMotion
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile ARM64 dylib
+        run: |
+          xcrun --sdk iphoneos clang \
+            -arch arm64 \
+            -miphoneos-version-min=15.0 \
+            -dynamiclib \
+            -fobjc-arc \
+            -framework Foundation \
+            -framework UIKit \
+            -framework QuartzCore \
+            -install_name @rpath/ForceProMotion.dylib \
+            ForceProMotion.m \
+            -o ForceProMotion.dylib
+
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: ForceProMotion
+          path: ForceProMotion.dylib
