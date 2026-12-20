@@ -20,7 +20,7 @@ You'll need a ProMotion-capable device with a 120 Hz display, **iOS or iPadOS 15
 **To disable it**, clear the app's tweak folder selection or restore its previous folder, then relaunch the app.
 
 ## How it works
-When the dylib loads, it intercepts two `CADisplayLink` setters in the app's process. Whenever the app calls either setter, the tweak substitutes the following values.
+When the .dylib loads, it intercepts two `CADisplayLink` setters in the app's process. Whenever the app calls either setter, the tweak substitutes the following values.
 
 | Setter | Requested value |
 | --- | --- |
