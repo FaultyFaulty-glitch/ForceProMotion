@@ -2,7 +2,6 @@
 
 [![Build ForceProMotion](https://github.com/FaultyFaulty-glitch/ForceProMotion/actions/workflows/build.yml/badge.svg)](https://github.com/FaultyFaulty-glitch/ForceProMotion/actions/workflows/build.yml)
 [![Latest Release](https://img.shields.io/github/v/release/FaultyFaulty-glitch/ForceProMotion?color=blue&logo=github)](https://github.com/FaultyFaulty-glitch/ForceProMotion/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/FaultyFaulty-glitch/ForceProMotion/total?color=brightgreen)](https://github.com/FaultyFaulty-glitch/ForceProMotion/releases)
 ![iOS](https://img.shields.io/badge/iOS-15.0%2B-black?logo=apple)
 
 ForceProMotion is an ARM64 dylib (or tweak that we can say) that tries to force **120 FPS** in apps that set their frame rate through `CADisplayLink`. You can enable it for individual apps in LiveContainer.
