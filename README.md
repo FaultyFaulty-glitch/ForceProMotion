@@ -29,14 +29,25 @@ You'll need a ProMotion-capable device with a 120 Hz display, **iOS or iPadOS 15
 **To disable it**, clear the app's tweak folder selection or restore its previous folder, then relaunch the app.
 
 ## How it works
-When the .dylib loads, it intercepts two `CADisplayLink` setters in the app's process. Whenever the app calls either setter, the tweak substitutes the following values.
 
-| Setter | Requested value |
+ForceProMotion requests 120 Hz on `CADisplayLink` when an app registers a link with a run loop or changes its frame rate. This also covers older apps that use a frame interval.
+
+| App call | What ForceProMotion does |
 | --- | --- |
-| `preferredFramesPerSecond` | 120 FPS |
-| `preferredFrameRateRange` | Minimum, maximum and preferred all set to 120 FPS |
+| `setPreferredFramesPerSecond:` | Requests 120 FPS |
+| `setPreferredFrameRateRange:` | Sets minimum, maximum and preferred to 120 Hz |
+| `setFrameInterval:` | Sets the interval to one refresh and requests 120 Hz |
+| `addToRunLoop:forMode:` | Preserves the run loop and mode, then requests 120 Hz |
 
-The system still controls the display's refresh rate. An app that uses a different rendering loop, never calls these setters, or has its own FPS cap may see no change.
+iOS controls the actual refresh rate. A game can also limit how often it renders a new frame.
+
+### Checking the callback rate
+
+Filter the device console for `[ForceProMotion]`. The startup line shows which hooks installed. For links created with `displayLinkWithTarget:selector:`, the tweak counts callbacks on the original link and forwards them to the app. It supports void methods with zero arguments or one object argument. Other signatures and dynamically forwarded methods keep their original dispatch without measurement.
+
+Each measured link logs its target, selector and average callbacks per second after five seconds of activity. A gap longer than half a second starts a new sample. No extra display link is created.
+
+For Minecraft Bedrock, set the slider to **Unlimited**, enter a world and look for `drawFrame`. Compare the logged rate with the in-game FPS counter. If the log shows about 120 callbacks/s while the game reports 60 FPS, the display link is firing at 120 Hz. The counter measures callback delivery only. It cannot tell how many distinct frames reached the screen.
 
 ## Troubleshooting
 - **Still seeing 60 FPS?** Check that the app has the correct tweak folder selected. Turn off Low Power Mode and check **Settings → Accessibility → Motion → Limit Frame Rate**. Use the app's FPS counter if available.
