@@ -10,7 +10,9 @@ ForceProMotion is an ARM64 dylib (or tweak that we can say) that tries to force 
 **Tested with Geometry Dash 2.2091** on the 11-inch iPad Pro (2nd generation, 2020) using LiveContainer 3.8.16. The game launched and ran at a reported 120 FPS with the tweak enabled.
 | App | Before | After | Status |
 | --- | --- | --- | --- |
-| Geometry Dash | 60FPS | 120FPS | ![Working](https://img.shields.io/badge/Status-Working-brightgreen) |
+| Geometry Dash | 60FPS | 120FPS | 🟢 Working |
+| Roblox | 60FPS | — | Untested |
+| Other Apps | — | — | Untested |
 
 ## Install with LiveContainer
 You'll need a ProMotion-capable device with a 120 Hz display, **iOS or iPadOS 15 or later**, and a **working** LiveContainer setup. Launch your app once without the tweak so you have a baseline for comparison.
