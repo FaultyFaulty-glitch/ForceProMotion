@@ -1,4 +1,4 @@
-# ForceProMotion
+![ForceProMotion](./fpmlogo.svg)
 
 [![Build ForceProMotion](https://github.com/FaultyFaulty-glitch/ForceProMotion/actions/workflows/build.yml/badge.svg)](https://github.com/FaultyFaulty-glitch/ForceProMotion/actions/workflows/build.yml)
 [![Latest Release](https://img.shields.io/github/v/release/FaultyFaulty-glitch/ForceProMotion?color=blue&logo=github)](https://github.com/FaultyFaulty-glitch/ForceProMotion/releases/latest)
