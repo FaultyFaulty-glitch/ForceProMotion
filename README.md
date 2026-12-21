@@ -8,6 +8,9 @@ ForceProMotion is an ARM64 dylib (or tweak that we can say) that tries to force 
 
 # Tests
 **Tested with Geometry Dash 2.2091** on the 11-inch iPad Pro (2nd generation, 2020) using LiveContainer 3.8.16. The game launched and ran at a reported 120 FPS with the tweak enabled.
+| App | Before | After | Status |
+| --- | --- | --- | --- |
+| Geometry Dash | 60FPS | 120FPS | ![Working](https://img.shields.io/badge/Status-Working-brightgreen) |
 
 ## Install with LiveContainer
 You'll need a ProMotion-capable device with a 120 Hz display, **iOS or iPadOS 15 or later**, and a **working** LiveContainer setup. Launch your app once without the tweak so you have a baseline for comparison.
@@ -32,12 +35,12 @@ The system still controls the display's refresh rate. An app that uses a differe
 ## Troubleshooting
 - **Still seeing 60 FPS?** Check that the app has the correct tweak folder selected. Turn off Low Power Mode and check **Settings → Accessibility → Motion → Limit Frame Rate**. Use the app's FPS counter if available.
 - **App runs too fast?** Disable the tweak for that app and relaunch. Some games tie their simulation speed to FPS.
-- **App crashes?** Disable the tweak for the app and relaunch aswell. Unfortunately some apps tend to misbehave with .dylib files.
+- **App crashes?** Disable the tweak for the app and relaunch as well. Unfortunately some apps tend to misbehave with .dylib files.
 
 ## Build from source
 **From Windows or Linux**, fork the repository, enable GitHub Actions in your fork, then select **Actions → Build ForceProMotion → Run workflow**. The [workflow](.github/workflows/build.yml) compiles the dylib on a macOS runner and uploads it as an artifact.
 
-**On macOS**, with Xcode and the iOS SDK installed, clone tihs repo, then run this from the repository root.
+**On macOS**, with Xcode and the iOS SDK installed, clone this repo, then run this from the repository root.
 
 ```sh
 xcrun --sdk iphoneos clang \
