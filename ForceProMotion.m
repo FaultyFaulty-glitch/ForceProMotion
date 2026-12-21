@@ -1,5 +1,6 @@
 #import <UIKit/UIKit.h>
 #import <QuartzCore/QuartzCore.h>
+#import <MetalKit/MTKView.h>
 #import <objc/runtime.h>
 
 static const NSInteger targetFPS = 120;
@@ -7,6 +8,9 @@ static void (*originalFPS)(CADisplayLink *, SEL, NSInteger);
 static void (*originalRange)(CADisplayLink *, SEL, CAFrameRateRange);
 static void (*originalInterval)(CADisplayLink *, SEL, NSInteger);
 static void (*originalAdd)(CADisplayLink *, SEL, NSRunLoop *, NSRunLoopMode);
+
+static void (*originalMetalFPS)(MTKView *, SEL, NSInteger);
+static void (*originalMetalDidMove)(MTKView *, SEL);
 
 // UIKit can implement one setter in terms of another. Let nested calls through.
 static _Thread_local BOOL applyingRate;
@@ -51,6 +55,21 @@ static void addToLoop(CADisplayLink *link, SEL cmd, NSRunLoop *loop, NSRunLoopMo
     requestRate(link);
 }
 
+// MTKView shares the setter's name with CADisplayLink, but has its own IMP.
+// Keep the display-link hooks active if MetalKit updates its internal link.
+static void forceMetalFPS(MTKView *view, SEL cmd, NSInteger fps) {
+    originalMetalFPS(view, cmd, targetFPS);
+}
+
+// Some apps never call the setter. Apply the preference once on attachment
+// without starting a paused view or changing how the app triggers drawing.
+static void metalDidMove(MTKView *view, SEL cmd) {
+    originalMetalDidMove(view, cmd);
+    if (view.window && view.preferredFramesPerSecond != targetFPS) {
+        view.preferredFramesPerSecond = targetFPS;
+    }
+}
+
 #define FPM_HOOK(method, saved, replacement) do { \
     Method m = (method); \
     if (m) { \
@@ -71,5 +90,20 @@ static void initialize(void) {
                  originalInterval, forceInterval);
         FPM_HOOK(class_getInstanceMethod(cls, @selector(addToRunLoop:forMode:)),
                  originalAdd, addToLoop);
+
+        Class metal = [MTKView class];
+        FPM_HOOK(class_getInstanceMethod(metal, @selector(setPreferredFramesPerSecond:)),
+                 originalMetalFPS, forceMetalFPS);
+
+        // If didMoveToWindow is inherited, install a local override. Never
+        // replace UIView's implementation for unrelated views.
+        SEL moved = @selector(didMoveToWindow);
+        Method method = class_getInstanceMethod(metal, moved);
+        if (method) {
+            originalMetalDidMove = (__typeof__(originalMetalDidMove))method_getImplementation(method);
+            if (!class_addMethod(metal, moved, (IMP)metalDidMove, method_getTypeEncoding(method))) {
+                method_setImplementation(method, (IMP)metalDidMove);
+            }
+        }
     }
 }
