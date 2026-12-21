@@ -11,8 +11,11 @@ ForceProMotion is an ARM64 dylib (or tweak that we can say) that tries to force 
 | App | Before | After | Status |
 | --- | --- | --- | --- |
 | Geometry Dash | 60FPS | 120FPS | 🟢 Working |
-| Roblox | 60FPS | — | Untested |
+| Roblox | 60FPS | 60FPS | 🔴 Not Working |
+| Minecraft Education | 60FPS | 60FPS | 🔴 Not Working |
+| Minecraft | 60FPS | — | 🟠 Possibly not working* |
 | Other Apps | — | — | Untested |
+*Minecraft Education and Minecraft both use the same underlying engine, however Minecraft Education did ont expose a FPS slider nor did it work with ForceProMotion. Minecraft will be tested once I get a copy of it on iOS.
 
 ## Install with LiveContainer
 You'll need a ProMotion-capable device with a 120 Hz display, **iOS or iPadOS 15 or later**, and a **working** LiveContainer setup. Launch your app once without the tweak so you have a baseline for comparison.
