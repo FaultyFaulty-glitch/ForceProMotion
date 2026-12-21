@@ -5,18 +5,21 @@
 ![iOS](https://img.shields.io/badge/iOS-15.0%2B-black?logo=apple)
 
 ForceProMotion is an ARM64 dylib (or tweak that we can say) that tries to force **120 FPS** in apps that set their frame rate through `CADisplayLink`. You can enable it for individual apps in LiveContainer.
+It also supports forcing it on legacy frame rate implementations, so it should work on older apps as well.
 
 # Tests
-**Tested with Geometry Dash 2.2091** on the 11-inch iPad Pro (2nd generation, 2020) using LiveContainer 3.8.16. The game launched and ran at a reported 120 FPS with the tweak enabled.
+**Tested on the 11-inch iPad Pro (2nd generation, 2020)** using LiveContainer 3.8.16.
 | App | Before | After | Status |
 | --- | --- | --- | --- |
 | Geometry Dash | 60FPS | 120FPS | 🟢 Working |
+| Minecraft | 60 FPS | 120 FPS | 🟢 Working |
+| Minecraft Education | 60 FPS | 60 FPS** | 🟠 Possibly not working* |
 | Roblox | 60FPS | 60FPS | 🔴 Not Working |
-| Minecraft Education | 60FPS | 60FPS | 🔴 Not Working |
-| Minecraft | 60FPS | — | 🟠 Possibly not working* |
 | Other Apps | — | — | Untested |
 
-*Minecraft Education and Minecraft both use the same underlying engine, however Minecraft Education did not expose a FPS slider nor did it work with ForceProMotion. Minecraft will be tested once I get a copy of it on iOS.
+\* Minecraft Education has yet to be retested with the new legacy frame rate force implementation. Its status may change following further testing
+
+\** Minecraft Education does not expose a frame rate slider, so we couldn't determine whether it was internally capped at 60 FPS or set to unlimited
 
 ## Install with LiveContainer
 You'll need a ProMotion-capable device with a 120 Hz display, **iOS or iPadOS 15 or later**, and a **working** LiveContainer setup. Launch your app once without the tweak so you have a baseline for comparison.
